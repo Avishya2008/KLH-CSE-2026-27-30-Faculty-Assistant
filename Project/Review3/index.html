@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+                <div>
+                    <h2>Faculty AI</h2>
+                    <p>Smart Campus Assistant</p>
+                </div>
+            </div>
+
+            <button class="new-chat" id="clear-button">
+                + New Chat
+            </button>
+
+            <div class="sidebar-section">
+                <h3>FACULTY TIMETABLE</h3>
+
+                <label for="faculty-select">Select Faculty</label>
+                <select id="faculty-select" class="timetable-select">
+                    <option value="Dr. Anil Kumar">Dr. Anil Kumar</option>
+                    <option value="Dr. Priya Sharma">Dr. Priya Sharma</option>
+                    <option value="Prof. Ravi Teja">Prof. Ravi Teja</option>
+                    <option value="Dr. Sneha Reddy">Dr. Sneha Reddy</option>
+                </select>
+
+                <label for="day-select">Select Day</label>
+                <select id="day-select" class="timetable-select">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                </select>
+
+                <button class="suggestion" id="view-timetable-button">
+                    📅 View Timetable
+                </button>
+
+                <button class="suggestion" id="weekly-timetable-button">
+                    📆 View Weekly Timetable
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>QUICK QUESTIONS</h3>
+
+                <button class="suggestion" data-question="What is the next lecture for Dr. Anil Kumar on Monday at 10:30?">
+                    ⏰ Next Lecture
+                </button>
+
+                <button class="suggestion" data-question="Show the schedule for Room 101 on Monday">
+                    🏫 Room Schedule
+                </button>
+
+                <button class="suggestion" data-question="Which rooms are free on Monday between 09:00 and 10:00?">
+                    🟢 Free Classrooms
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Powered by Gemini AI</p>
+                <p>Model Context Protocol</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Faculty Timetable Assistant</h1>
+                    <p>Ask questions about timetables and classrooms</p>
+                </div>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Assistant Ready
+                </div>
+            </header>
+
+            <section class="chat-area" id="chat-box">
+
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-icon">🎓</div>
+
+                    <h2>Welcome to Faculty AI Assistant</h2>
+
+                    <p>
+                        Your intelligent university assistant.
+                        Ask me about your timetable, next lecture,
+                        classroom schedules and free rooms.
+                    </p>
+
+                    <div class="welcome-cards">
+
+                        <button class="welcome-card" data-question="Show Dr. Anil Kumar timetable on Monday">
+                            <span>📅</span>
+                            <strong>View Timetable</strong>
+                            <small>Check faculty schedules</small>
+                        </button>
+
+                        <button class="welcome-card" data-question="What is the next lecture for Dr. Anil Kumar on Monday at 10:30?">
+                            <span>⏰</span>
+                            <strong>Next Lecture</strong>
+                            <small>Find your upcoming class</small>
+                        </button>
+
+                        <button class="welcome-card" data-question="Show the schedule for Room 101 on Monday">
+                            <span>🏫</span>
+                            <strong>Room Schedule</strong>
+                            <small>Check classroom availability</small>
+                        </button>
+
+                        <button class="welcome-card" data-question="Which rooms are free on Monday between 09:00 and 10:00?">
+                            <span>🟢</span>
+                            <strong>Free Rooms</strong>
+                            <small>Find available classrooms</small>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Weekly timetable will appear here -->
+                <div id="weekly-timetable-container" class="weekly-timetable-container" hidden>
+                    <h2 id="weekly-timetable-heading">Weekly Timetable</h2>
+                    <p id="weekly-timetable-subheading"></p>
+                    <div id="weekly-timetable-content"></div>
+                </div>
+
+            </section>
+
+            <div class="input-section">
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Ask me anything about your timetable..."
+                        autocomplete="off"
+                    >
+
+                    <button id="send-button">Send ➤</button>
+                </div>
+
+                <p class="input-note">
+                    AI-powered assistance • Please verify important timetable details
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
